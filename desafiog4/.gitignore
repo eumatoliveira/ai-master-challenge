@@ -1,0 +1,12 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+.streamlit/
+.env
+*.env
+DevAIOS/staff-ai-cli/.env
+dist/
+node_modules/
+web-interface/dist/
+web-interface/node_modules/

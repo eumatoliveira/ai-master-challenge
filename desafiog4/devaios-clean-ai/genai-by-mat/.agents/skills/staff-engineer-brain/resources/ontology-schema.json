@@ -1,0 +1,207 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Stack Ontology Schema",
+    "description": "Schema universal para inventariar qualquer stack de tecnologia. Use como base para StackManifest.json e Ontology.json.",
+    "definitions": {
+        "technology": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "family",
+                "version"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Identificador único (slug): ex: 'nextjs', 'postgresql', 'opentelemetry'"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Nome human-readable"
+                },
+                "family": {
+                    "type": "string",
+                    "enum": [
+                        "language",
+                        "framework",
+                        "cloud",
+                        "iac",
+                        "container_orchestration",
+                        "cicd",
+                        "observability",
+                        "security_iam",
+                        "data",
+                        "api_protocol",
+                        "architecture_pattern",
+                        "genai"
+                    ],
+                    "description": "Uma das 12 famílias de tecnologia"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "Versão usada no projeto"
+                },
+                "aliases": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Nomes alternativos: ex: ['k8s'] para kubernetes"
+                },
+                "ecosystem": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Ecossistemas: ex: ['cncf', 'google', 'aws']"
+                },
+                "where_used": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Arquivos/diretórios onde aparece no repo: ex: ['package.json', 'Dockerfile']"
+                },
+                "official_docs": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL da documentação oficial"
+                },
+                "prerequisites": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IDs de tecnologias que são pré-requisito"
+                },
+                "core_concepts": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Conceitos fundamentais: ex: ['pod', 'deployment', 'service']"
+                },
+                "main_apis": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "APIs principais que você precisa conhecer"
+                },
+                "best_practices": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Boas práticas oficiais"
+                },
+                "common_errors": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Erros comuns e gotchas"
+                },
+                "limits_quotas": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Limites e quotas conhecidos"
+                },
+                "failure_modes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Modos de falha conhecidos"
+                },
+                "production_checklist": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Checklist para produção"
+                }
+            }
+        },
+        "relationship": {
+            "type": "object",
+            "required": [
+                "from",
+                "to",
+                "type"
+            ],
+            "properties": {
+                "from": {
+                    "type": "string",
+                    "description": "ID da tecnologia de origem"
+                },
+                "to": {
+                    "type": "string",
+                    "description": "ID da tecnologia de destino"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "depends_on",
+                        "implements",
+                        "alternative_to",
+                        "integrates_with",
+                        "best_practice_for",
+                        "common_failure_mode_of",
+                        "extends",
+                        "replaces"
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "type": "object",
+    "required": [
+        "project",
+        "technologies"
+    ],
+    "properties": {
+        "project": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "repo": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "deploy_target": {
+                    "type": "string"
+                },
+                "generated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                }
+            }
+        },
+        "technologies": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/technology"
+            }
+        },
+        "relationships": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/relationship"
+            }
+        }
+    }
+}
