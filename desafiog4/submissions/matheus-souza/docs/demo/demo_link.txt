@@ -1,0 +1,8 @@
+[Insira aqui o link do Loom do seu fluxo gravado ao vivo]
+Exemplo de roteiro do vídeo de 2min para o Loom:
+1. "Meu nome é Matheus, esta é minha submissão pro desafio."
+2. "Aqui no meu vscode mostro a arquitetura simples: engine isolado em scorer.py usando GPT e pydantic, e a separação de interfaces (Streamlit pra vendas one-on-one, e batch processing pra revops)."
+3. "Vou rodar aqui no meu terminal `streamlit run src/app.py`. Vejam a UI subir."
+4. "Colem os dados de um lead fictício rico."
+5. "Clicando em qualificar... Em 2 segundos a IA não só me dá nota 80, mas separa em Fit / Intent / Timing e devolve 'CALL_NOW'. Tudo amarrado no schema do pydantic que mostrei no código."
+6. "Isso soluciona o tempo perdido em leads moribundos e integra facilmente via webhook. Obrigado!"
