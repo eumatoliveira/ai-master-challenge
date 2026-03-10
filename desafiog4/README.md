@@ -173,10 +173,13 @@ This version does **not** attempt supervised ML calibration. The goal is trust a
   - [tests](/c:/Users/mathe/desafiog4/tests)
 - Root docs:
   - [docs/README.md](/c:/Users/mathe/desafiog4/docs/README.md)
+  - [docs/WORKSPACE_MAP.md](/c:/Users/mathe/desafiog4/docs/WORKSPACE_MAP.md)
 - Submission package:
   - [submissions/matheus-souza](/c:/Users/mathe/desafiog4/submissions/matheus-souza)
 - TypeScript web interface:
   - [web-interface/README.md](/c:/Users/mathe/desafiog4/web-interface/README.md)
+- AI tooling workspace:
+  - [devaios-clean-ai](/c:/Users/mathe/desafiog4/devaios-clean-ai)
 
 ## Validation and error handling
 
